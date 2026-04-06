@@ -1,0 +1,98 @@
+#include<iostream>
+using namespace std;
+void insertion(int arr[],int &noe,int newdata,int index,int size){
+	if(index<0 || index>=size || noe>=size){
+		cout<<"Invalid index\n";
+	}else{
+		for(int i = noe;i>index ; i--){
+			arr[i] = arr[i-1];
+		}
+		arr[index] = newdata;
+		noe++;
+	}
+}
+
+void traversing(int arr[],int noe){
+	if(noe == 0){
+		cout<<"Empty array\n";
+	}
+	else{
+		for(int i=0;i<noe;i++){
+			cout<<arr[i]<<" ";
+		}
+	}
+}
+
+int deletion(int array[],int index,int noe){
+	while(index<noe){
+		array[index-1] = array[index];
+		index = index+1;
+	}
+	if(index>=noe){
+		cout<<"invalid index please select a valid index\n";
+	}
+}
+
+void updation(int arr[],int noe,int newdata,int index){
+	if(index>=noe){
+		cout<<"Invalid index please select a valid index\n";
+	}
+	else{
+		for(int i=0;i<noe;i++){
+			if(i==index){
+				arr[index] = newdata;
+				break;
+			}
+		}
+	}
+}
+
+int reverseusingtwopointer(int arr[],int noe){
+	int start = 0,end = noe-1;
+	while(start<end){
+		swap(arr[start],arr[end]);
+		start++;
+		end--;
+	}
+} 
+
+int reverseusingswapmethod(int arr[],int noe,int start,int end){
+	int temp;
+	for(int i=0;i<noe;i++){
+		temp = arr[start];
+		arr[start] = arr[end];
+		arr[end] = temp;
+		start++;
+		end --;
+		
+	}
+}
+
+void sorting(int arr[],int noe){
+	int temp;
+	for(int i=0;i<noe;i++){
+		for(int j=i+1;j<noe;j++){
+			if(arr[i]>arr[j]){
+				temp = arr[i];
+				arr[i] = arr[j];
+				arr[j] = temp;
+			}
+		}
+	}
+}
+
+int main(){
+	int size = 100;
+	int arr[100] = {1,2,20,11,5};
+	int noe = 5;
+	cout<<"Before Insertion ";
+	traversing(arr,noe);
+	cout<<endl;
+	int newdata = 100,index = 2;
+//	insertion(arr,noe,newdata,index,size);
+//
+//	cout<<"Insertion successfully done\n";
+	reverseusingswapmethod(arr,0,noe-1,noe); 
+	cout<<"After Insertion ";
+	traversing(arr,noe);
+}
